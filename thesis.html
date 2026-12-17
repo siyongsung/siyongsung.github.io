@@ -107,7 +107,7 @@
               <div class="compare__track"><div class="compare__bar" style="--share: 0.2238"></div></div>
             </div>
           </div>
-          <p class="compare__foot">With preview, the peak position error at wind onset fell by 62 to 78 % and the settling time by more than half, with steady-state error within 1 cm. The preview makes the vehicle tilt earlier, not more.</p>
+          <p class="compare__foot">With preview, the peak position error at wind onset fell by 62 to 78&nbsp;% and the settling time by more than half, with steady-state error within 1 cm. The preview makes the vehicle tilt earlier, not more.</p>
         </div>
       </div>
     </div>
@@ -127,7 +127,7 @@
       <div><dt>Attitude response</dt><dd>The PX4 attitude loop was identified as a first-order lag from pitch-doublet flights (nine steps). Time constant: 0.25 s.</dd></div>
       <div><dt>Drag-area</dt><dd>From the steady tilt while hovering in front of the fan wall at three wind speeds: C<sub>D</sub>A = 0.083 m². Fitting each speed separately showed the drag grows closer to v<sup>1.4</sup> than v², pointing to a rotor-drag term for future work.</dd></div>
       <div><dt>Fan-wall response</dt><dd>No anemometer was available, so the vehicle itself served as the wind sensor. Inverting the drag model recovered when the wind arrives and how fast it rises, which became the preview schedule.</dd></div>
-      <div><dt>Validation</dt><dd>On flights not used for identification, the model's acceleration residual in steady wind was 0.38 m/s², its 0.1 s-ahead position error 2 mm, and its pitch error 0.8°. That was good enough that the controller was flown with the drag-area deliberately off by ±30 % to measure what the closed loop tolerates.</dd></div>
+      <div><dt>Validation</dt><dd>On flights not used for identification, the model's acceleration residual in steady wind was 0.38 m/s², its 0.1 s-ahead position error 2 mm, and its pitch error 0.8°. That was good enough that the controller was flown with the drag-area deliberately off by ±30&nbsp;% to measure what the closed loop tolerates.</dd></div>
     </dl>
     <div class="figures figures--2">
       <figure>
@@ -151,8 +151,8 @@
     <dl class="spec">
       <div><dt>Platform</dt><dd>Holybro X500 V2 with a Pixhawk 4 (PX4 1.17, unmodified) and a Jetson Orin Nano running the NMPC as a ROS 2 node in PX4 offboard mode. VICON motion capture is fed into PX4's estimator in place of GPS. A fan node triggers the wind wall from the controller's start signal.</dd></div>
       <div><dt>Wind</dt><dd>WindShape fan wall, 8 × 6 modules, 1.9 × 1.4 m active area. The vehicle hovers 2.3 m in front at 6.4, 9.6, and 12.8 m/s nominal.</dd></div>
-      <div><dt>Campaign</dt><dd>47 flights at identical controller settings: a wind sweep with and without preview, previews corrupted in magnitude, timing, and noise, previews shortened to 0.5 to 1.5 s, a ±30 % drag mismatch, a 6 s gust pulse, and headings of 45° and 90°.</dd></div>
-      <div><dt>Findings</dt><dd>The benefit was lost once the preview overestimated the wind by 25 to 50 %, nearly lost when it was 1.5 s late, and unaffected by a preview 0.5 s early. A preview reaching 1 s ahead (about 13 m upstream at 12.8 m/s) gave nearly the whole benefit. These are the accuracy and range an upstream wind sensor would have to provide.</dd></div>
+      <div><dt>Campaign</dt><dd>47 flights at identical controller settings: a wind sweep with and without preview, previews corrupted in magnitude, timing, and noise, previews shortened to 0.5 to 1.5 s, a ±30&nbsp;% drag mismatch, a 6 s gust pulse, and headings of 45° and 90°.</dd></div>
+      <div><dt>Findings</dt><dd>The benefit was lost once the preview overestimated the wind by 25 to 50&nbsp;%, nearly lost when it was 1.5 s late, and unaffected by a preview 0.5 s early. A preview reaching 1 s ahead (about 13 m upstream at 12.8 m/s) gave nearly the whole benefit. These are the accuracy and range an upstream wind sensor would have to provide.</dd></div>
     </dl>
     <div class="figures figures--2">
       <figure>

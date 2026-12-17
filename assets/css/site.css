@@ -17,6 +17,7 @@
   --with: #42b4ff;
   --without: #e66026;
   --gutter: clamp(20px, 5vw, 64px);
+  --section-gap: clamp(72px, 10vw, 136px);
   --wrap: 1180px;
   color-scheme: dark;
 }
@@ -55,8 +56,11 @@ ul, ol { padding: 0; list-style: none; }
 .top__nav a:hover { text-decoration: underline; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; min-height: clamp(600px, 94svh, 900px); display: flex; align-items: center; overflow: hidden;
-  --shot-y: 51%; --shot-h: min(max(113%, 41vw), 80vw); --caption-gap: 10px; }
+/* The text block rests one section gap above the bottom edge, and the first section starts at
+   that edge with no space of its own, so the blank above its rule is the same as above every
+   other section whatever the window size or the length of the text. */
+.hero { position: relative; min-height: clamp(600px, min(94svh, 78vw), 900px); display: flex; align-items: flex-end; overflow: hidden;
+  --shot-y: min(51%, 49svh); --shot-h: min(max(113%, 41vw), 80vw); --caption-gap: 18px; }
 /* The vehicle sits at 46.6 % across and 75 % down the photo. The photo is placed so that
    this point lands on the middle of the right half of the first screen, and its left and
    bottom edges fade into the black page. The height follows the screen height; 80vw keeps
@@ -76,9 +80,11 @@ ul, ol { padding: 0; list-style: none; }
 }
 .hero__photo::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 20%);
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 20%),
+    linear-gradient(to top, #000 0, rgba(0,0,0,0) 72px);
 }
-.hero__text { position: relative; z-index: 2; padding-block: 120px 80px; }
+.hero__text { position: relative; z-index: 2; padding-block: 120px var(--section-gap); }
 .hero h1 { font-size: clamp(40px, 5.3vw, 78px); line-height: 1.04; letter-spacing: -0.012em; font-weight: 700; max-width: 12.5ch; }
 .hero__lead { margin-top: 28px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: var(--soft); max-width: 41ch; }
 @media (min-width: 861px) { .hero__lead { max-width: min(41ch, 40vw); } }
@@ -95,7 +101,8 @@ ul, ol { padding: 0; list-style: none; }
 .btn svg { width: 14px; height: 14px; flex: none; }
 
 /* ---------- sections ---------- */
-.section { padding-block: clamp(72px, 10vw, 136px) 0; }
+.section { padding-block: var(--section-gap) 0; }
+@media (min-width: 861px) { .hero + .section { padding-top: 0; scroll-margin-top: var(--section-gap); } }
 .section__head { border-top: 1px solid var(--line); padding-top: 28px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px 48px; align-items: end; }
 .section h2 { font-size: clamp(30px, 3.6vw, 50px); line-height: 1.08; letter-spacing: -0.01em; font-weight: 700; max-width: 21ch; }
 .section__note { color: var(--mute); font-size: 16px; max-width: 44ch; justify-self: end; }
@@ -155,7 +162,7 @@ a.part:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; te
 .about__actions { margin-top: 36px; }
 
 /* contact */
-.contact { margin-top: clamp(72px, 10vw, 136px); border-top: 1px solid var(--line); padding-block: 40px 56px; }
+.contact { margin-top: var(--section-gap); border-top: 1px solid var(--line); padding-block: 40px 56px; }
 .contact .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 18px 40px; }
 .contact__mail { font-size: clamp(20px, 2.4vw, 30px); font-weight: 700; }
 .contact__links { display: flex; gap: 28px; font-size: 16px; }
@@ -222,7 +229,7 @@ dialog.zoom::backdrop { background: rgba(0,0,0,.86); }
 .photo--crop img { height: 100%; object-fit: cover; }
 .after { margin-top: clamp(28px, 4vw, 48px); }
 
-.more { margin-top: clamp(72px, 10vw, 136px); }
+.more { margin-top: var(--section-gap); }
 .more__list { border-top: 1px solid var(--line); }
 .more__list a { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-block: 22px; border-bottom: 1px solid var(--line); text-decoration: none; }
 .more__list strong { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.2; }
@@ -245,7 +252,7 @@ dialog.zoom::backdrop { background: rgba(0,0,0,.86); }
   }
   .hero__text { padding-block: 20px 24px; margin-top: 0; }
   .hero h1 { max-width: 14ch; }
-  .hero__caption { position: static; text-align: left; margin: 0 var(--gutter) 8px; max-width: none; }
+  .hero__caption { position: static; text-align: left; margin: 0 var(--gutter); max-width: none; }
   .section__head, .thesis__grid, .thesis__grid--figure, .hands, .about { grid-template-columns: minmax(0, 1fr); }
   .section__note { justify-self: start; }
   .facts { grid-template-columns: minmax(0, 1fr); }
