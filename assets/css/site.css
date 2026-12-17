@@ -55,21 +55,24 @@ ul, ol { padding: 0; list-style: none; }
 .top__nav a:hover { text-decoration: underline; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; min-height: clamp(600px, 94svh, 900px); display: flex; align-items: center; overflow: hidden; }
+.hero { position: relative; min-height: clamp(600px, 94svh, 900px); display: flex; align-items: center; overflow: hidden;
+  --shot-y: 51%; --shot-h: min(max(113%, 41vw), 80vw); --caption-gap: 10px; }
 /* The vehicle sits at 46.6 % across and 75 % down the photo. The photo is placed so that
    this point lands on the middle of the right half of the first screen, and its left and
    bottom edges fade into the black page. The height follows the screen height; 80vw keeps
    the vehicle clear of the text in a narrow window, 41vw keeps the photo reaching the right
    edge on a very wide one. */
 .hero__photo { position: absolute; inset: 0; overflow: hidden; }
-.hero__shot { position: absolute; left: 74%; top: 51%; height: min(max(113%, 41vw), 80vw); aspect-ratio: 1338 / 1120; transform: translate(-46.6%, -75%); }
+.hero__shot { position: absolute; left: 74%; top: var(--shot-y); height: var(--shot-h); aspect-ratio: 1338 / 1120; transform: translate(-46.6%, -75%); }
 .hero__shot img { width: 100%; height: 100%; }
+/* The fade is 2px larger than the photo and solid black along its rim. The photo lands on a
+   fraction of a pixel, and without the overlap its last row of pixels shows as a thin line. */
 .hero__shot::after {
-  content: ""; position: absolute; inset: 0;
+  content: ""; position: absolute; inset: -2px;
   background:
     linear-gradient(to right, #000 0%, #000 6%, rgba(0,0,0,0) 26%),
-    linear-gradient(to left, #000 0%, rgba(0,0,0,0) 5%),
-    linear-gradient(to top, #000 0%, rgba(0,0,0,0) 8%);
+    linear-gradient(to left, #000 0, #000 4px, rgba(0,0,0,0) 5%),
+    linear-gradient(to top, #000 0, #000 4px, rgba(0,0,0,0) 8%);
 }
 .hero__photo::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -80,7 +83,11 @@ ul, ol { padding: 0; list-style: none; }
 .hero__lead { margin-top: 28px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: var(--soft); max-width: 41ch; }
 @media (min-width: 861px) { .hero__lead { max-width: min(41ch, 40vw); } }
 .hero__actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
-.hero__caption { position: absolute; z-index: 2; right: var(--gutter); bottom: 22px; font-size: 14px; color: var(--mute); text-align: right; }
+/* The caption sits just under the photo: the photo ends a quarter of its height below the
+   vehicle. On a very wide screen the photo runs to the bottom, so the caption stops there. */
+.hero__caption { position: absolute; z-index: 2; right: var(--gutter);
+  top: min(calc(var(--shot-y) + 0.25 * var(--shot-h) + var(--caption-gap)), calc(100% - 44px));
+  font-size: 14px; line-height: 1.5; color: var(--mute); text-align: right; }
 
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; background: transparent; color: var(--ink); }
 .btn--solid { background: var(--ink); color: #000; }
