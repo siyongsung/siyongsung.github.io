@@ -90,10 +90,17 @@ ul, ol { padding: 0; list-style: none; }
 @media (min-width: 861px) { .hero__lead { max-width: min(41ch, 40vw); } }
 .hero__actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
 /* The caption stands on the same line as the buttons: its letters rest level with the buttons'
-   bottom edge, which is one section gap above the hero's bottom edge. 6px is the distance from
-   the baseline to the bottom of the caption's box (B612 at 14px on a 21px line). */
+   bottom edge, which is one section gap above the hero's bottom edge. Where the browser can end
+   the caption's box at the baseline, the two edges are simply set equal. Elsewhere 6px stands in
+   for the distance from the baseline to the bottom of the box (B612 at 14px on a 21px line),
+   which is right at 100 % display scaling and up to a pixel off at others. */
 .hero__caption { position: absolute; z-index: 2; right: var(--gutter); bottom: calc(var(--section-gap) - 6px);
   font-size: 14px; line-height: 21px; color: var(--mute); text-align: right; }
+@media (min-width: 861px) {
+  @supports (text-box-trim: trim-end) {
+    .hero__caption { text-box-trim: trim-end; text-box-edge: cap alphabetic; bottom: var(--section-gap); }
+  }
+}
 
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; background: transparent; color: var(--ink); }
 .btn--solid { background: var(--ink); color: #000; }
