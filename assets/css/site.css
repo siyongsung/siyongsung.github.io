@@ -60,7 +60,7 @@ ul, ol { padding: 0; list-style: none; }
    that edge with no space of its own, so the blank above its rule is the same as above every
    other section whatever the window size or the length of the text. */
 .hero { position: relative; min-height: clamp(600px, min(94svh, 78vw), 900px); display: flex; align-items: flex-end; overflow: hidden;
-  --shot-y: min(51%, 49svh); --shot-h: min(max(113%, 41vw), 80vw); --caption-gap: 18px; }
+  --shot-y: min(51%, 49svh); --shot-h: min(max(113%, 41vw), 80vw); }
 /* The vehicle sits at 46.6 % across and 75 % down the photo. The photo is placed so that
    this point lands on the middle of the right half of the first screen, and its left and
    bottom edges fade into the black page. The height follows the screen height; 80vw keeps
@@ -89,11 +89,11 @@ ul, ol { padding: 0; list-style: none; }
 .hero__lead { margin-top: 28px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: var(--soft); max-width: 41ch; }
 @media (min-width: 861px) { .hero__lead { max-width: min(41ch, 40vw); } }
 .hero__actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
-/* The caption sits just under the photo: the photo ends a quarter of its height below the
-   vehicle. On a very wide screen the photo runs to the bottom, so the caption stops there. */
-.hero__caption { position: absolute; z-index: 2; right: var(--gutter);
-  top: min(calc(var(--shot-y) + 0.25 * var(--shot-h) + var(--caption-gap)), calc(100% - 44px));
-  font-size: 14px; line-height: 1.5; color: var(--mute); text-align: right; }
+/* The caption stands on the same line as the buttons: its letters rest level with the buttons'
+   bottom edge, which is one section gap above the hero's bottom edge. 6px is the distance from
+   the baseline to the bottom of the caption's box (B612 at 14px on a 21px line). */
+.hero__caption { position: absolute; z-index: 2; right: var(--gutter); bottom: calc(var(--section-gap) - 6px);
+  font-size: 14px; line-height: 21px; color: var(--mute); text-align: right; }
 
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; background: transparent; color: var(--ink); }
 .btn--solid { background: var(--ink); color: #000; }
