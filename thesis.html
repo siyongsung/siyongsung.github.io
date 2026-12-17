@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind-preview NMPC for gust rejection | Siyong Sung</title>
+<meta name="description" content="M.S. thesis: a nonlinear MPC that receives a 2 s preview of the incoming wind, flight-tested on a quadrotor against a fan wall.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27/%3E%3Cpath d=%27M9 9l14 14M23 9L9 23%27 stroke=%27%23f1f3f4%27 stroke-width=%272.4%27 stroke-linecap=%27round%27/%3E%3Cg fill=%27none%27 stroke=%27%23f1f3f4%27 stroke-width=%272%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%273.6%27/%3E%3Ccircle cx=%2724%27 cy=%278%27 r=%273.6%27/%3E%3Ccircle cx=%278%27 cy=%2724%27 r=%273.6%27/%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%273.6%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top top--page">
+  <div class="wrap">
+    <a class="top__name" href="./">Siyong Sung</a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="./#work">Work</a>
+      <a href="./#about">About</a>
+      <a href="assets/pdf/resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <h1>Wind-preview NMPC for gust rejection</h1>
+    <p class="page-head__lead">A nonlinear MPC that receives a 2 s preview of the incoming wind and tilts before the gust arrives, flight-tested on a quadrotor.</p>
+    <p class="page-head__title">Thesis title: <i>Wind Preview-Based Nonlinear Model Predictive Control for Gust Disturbance Rejection in Quadrotor UAVs</i></p>
+
+    <dl class="keyfacts">
+      <div><dt>Context</dt><dd>M.S. thesis at Rutgers University, advised by Prof. Laurent Burlion. Defended December 2026.</dd></div>
+      <div><dt>What I did</dt><dd>Controller design and onboard implementation, vehicle build and system identification, flight tests.</dd></div>
+      <div><dt>Tools</dt><dd>Python, acados, ROS 2, PX4, Gazebo, MATLAB, VICON</dd></div>
+    </dl>
+
+    <nav class="jump" aria-label="On this page">
+      <a href="#controller">Controller</a>
+      <a href="#result">Result</a>
+      <a href="#system-identification">System identification</a>
+      <a href="#flight-tests">Flight tests</a>
+    </nav>
+
+    <figure class="media">
+      <a class="poster" href="https://www.youtube.com/watch?v=kmjE1RAwqes" data-video="kmjE1RAwqes">
+        <img src="assets/img/fanwall.jpg" width="1338" height="1120" alt="The quadrotor hovering in front of the fan wall.">
+        <span class="btn btn--solid"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg> Watch the flight</span>
+      </a>
+      <figcaption>Flight at 12.8 m/s without and with preview.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="problem">
+  <div class="wrap">
+    <div class="section__head"><h2>The problem</h2></div>
+    <div class="prose after">
+      <p>A multirotor hovering near buildings or a landing pad gets hit by gusts that a feedback controller can only correct after the vehicle has already moved. If the wind is measured upstream, the controller can act before the gust arrives.</p>
+      <p>I built this idea into a nonlinear MPC and flew it against a fan-generated gust. To my knowledge it is the first flight test of a wind preview that reaches seconds ahead.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="controller">
+  <div class="wrap">
+    <div class="section__head"><h2>Controller</h2></div>
+    <dl class="spec">
+      <div><dt>Model</dt><dd>A 12-state nonlinear model: quadratic drag, first-order attitude lag, and integral states. The wind preview enters as a known input over a 2 s horizon.</dd></div>
+      <div><dt>Onboard</dt><dd>Solved with acados at 50 Hz on a Jetson Orin Nano, 1.7 ms per solve, alongside an unmodified PX4 flight controller.</dd></div>
+      <div><dt>Why nonlinear</dt><dd>A gust passes through every wind speed between zero and its peak, and a linear model is right at only one of them. In simulation the NMPC held the error below 0.5 cm where linear MPCs reached 11 to 21 cm.</dd></div>
+    </dl>
+
+    <p class="steps__title">Validation steps</p>
+    <ol class="steps">
+      <li><strong>MATLAB simulation</strong></li>
+      <li><strong>PX4 software-in-the-loop</strong></li>
+      <li><strong>47 indoor flights</strong><span>Against a fan wall at 6.4, 9.6, and 12.8 m/s.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="result">
+  <div class="wrap">
+    <div class="section__head"><h2>Result</h2></div>
+    <div class="thesis__grid thesis__grid--figure">
+      <figure>
+        <a class="plate" href="assets/img/sweep-dark.png" style="display:block">
+          <img src="assets/img/sweep-dark.png" width="1335" height="1122" loading="lazy" alt="Three plots of position error over time at 6.4, 9.6 and 12.8 m/s. The dashed orange lines, without preview, dip to about minus 15, minus 25 and minus 30 cm when the wind starts. The solid blue lines, with preview, stay within a few centimetres.">
+        </a>
+        <figcaption>Position error along the wind at 6.4, 9.6, and 12.8 m/s, without and with preview, three flights each. Shaded: wind on.</figcaption>
+      </figure>
+
+      <div>
+        <div class="compare" data-reveal>
+          <p class="compare__title">Peak position error when the wind arrives</p>
+          <p class="compare__where">12.8 m/s nominal wind</p>
+          <div class="compare__rows">
+            <div class="compare__row compare__row--without">
+              <div class="compare__label"><span>Without preview</span><span class="compare__value">28.6<small>cm</small></span></div>
+              <div class="compare__track"><div class="compare__bar" style="--share: 1"></div></div>
+            </div>
+            <div class="compare__row compare__row--with">
+              <div class="compare__label"><span>With preview</span><span class="compare__value">6.4<small>cm</small></span></div>
+              <div class="compare__track"><div class="compare__bar" style="--share: 0.2238"></div></div>
+            </div>
+          </div>
+          <p class="compare__foot">With preview, the peak position error at wind onset fell by 62 to 78 % and the settling time by more than half, with steady-state error within 1 cm. The preview makes the vehicle tilt earlier, not more.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="system-identification">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>System identification</h2>
+      <p class="section__note">Measuring the drag, attitude response, and hover thrust of a Holybro X500 from flight data.</p>
+    </div>
+    <div class="prose after">
+      <p>An NMPC is only as good as its model. Before flying the wind-preview controller, every parameter of its prediction model was measured on the actual vehicle rather than taken from a datasheet, and the model was checked against separate flights.</p>
+    </div>
+    <dl class="spec">
+      <div><dt>Attitude response</dt><dd>The PX4 attitude loop was identified as a first-order lag from pitch-doublet flights (nine steps). Time constant: 0.25 s.</dd></div>
+      <div><dt>Drag-area</dt><dd>From the steady tilt while hovering in front of the fan wall at three wind speeds: C<sub>D</sub>A = 0.083 m². Fitting each speed separately showed the drag grows closer to v<sup>1.4</sup> than v², pointing to a rotor-drag term for future work.</dd></div>
+      <div><dt>Fan-wall response</dt><dd>No anemometer was available, so the vehicle itself served as the wind sensor. Inverting the drag model recovered when the wind arrives and how fast it rises, which became the preview schedule.</dd></div>
+      <div><dt>Validation</dt><dd>On flights not used for identification, the model's acceleration residual in steady wind was 0.38 m/s², its 0.1 s-ahead position error 2 mm, and its pitch error 0.8°. That was good enough that the controller was flown with the drag-area deliberately off by ±30 % to measure what the closed loop tolerates.</dd></div>
+    </dl>
+    <div class="figures figures--2">
+      <figure>
+        <div class="photo"><img src="assets/img/vehicle.jpg" width="1400" height="1228" loading="lazy" alt="The quadrotor on the lab floor: a black carbon frame with blue motor mounts and an onboard computer on top."></div>
+        <figcaption>The test vehicle, a Holybro X500.</figcaption>
+      </figure>
+      <figure>
+        <a class="plate" href="assets/img/drag-dark.png" style="display:block"><img src="assets/img/drag-dark.png" width="1305" height="864" loading="lazy" alt="Drag force against wind speed from 4 to 14 m/s: flight points at 6.4, 9.6 and 12.8 m/s, a quadratic fit, and a fit with exponent 1.4 that follows the points more closely."></a>
+        <figcaption>Drag force from the steady tilt against nominal wind speed, with the v² fit used in the controller and a v<sup>1.4</sup> fit.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="flight-tests">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>Flight tests</h2>
+      <p class="section__note">A quadrotor that runs the controller onboard, a repeatable gust, and a flight campaign that isolates the effect of the preview.</p>
+    </div>
+    <dl class="spec">
+      <div><dt>Platform</dt><dd>Holybro X500 V2 with a Pixhawk 4 (PX4 1.17, unmodified) and a Jetson Orin Nano running the NMPC as a ROS 2 node in PX4 offboard mode. VICON motion capture is fed into PX4's estimator in place of GPS. A fan node triggers the wind wall from the controller's start signal.</dd></div>
+      <div><dt>Wind</dt><dd>WindShape fan wall, 8 × 6 modules, 1.9 × 1.4 m active area. The vehicle hovers 2.3 m in front at 6.4, 9.6, and 12.8 m/s nominal.</dd></div>
+      <div><dt>Campaign</dt><dd>47 flights at identical controller settings: a wind sweep with and without preview, previews corrupted in magnitude, timing, and noise, previews shortened to 0.5 to 1.5 s, a ±30 % drag mismatch, a 6 s gust pulse, and headings of 45° and 90°.</dd></div>
+      <div><dt>Findings</dt><dd>The benefit was lost once the preview overestimated the wind by 25 to 50 %, nearly lost when it was 1.5 s late, and unaffected by a preview 0.5 s early. A preview reaching 1 s ahead (about 13 m upstream at 12.8 m/s) gave nearly the whole benefit. These are the accuracy and range an upstream wind sensor would have to provide.</dd></div>
+    </dl>
+    <div class="figures figures--2">
+      <figure>
+        <div class="photo"><img src="assets/img/fanwall-full.jpg" width="1100" height="1315" loading="lazy" alt="The vehicle hovering in front of the fan wall, seen from behind, with the lab floor and safety net visible."></div>
+        <figcaption>The vehicle hovering in front of the fan wall.</figcaption>
+      </figure>
+      <figure>
+        <a class="plate" href="assets/img/setup-dark.png" style="display:block"><img src="assets/img/setup-dark.png" width="1260" height="1275" loading="lazy" alt="Block diagram. A VICON computer sends position and orientation to a VICON node on the Jetson. The NMPC node on the Jetson exchanges attitude setpoints and state estimates with PX4 on the Pixhawk. A start signal goes to a fan node on a laptop, which powers the fan wall. The wind acts on the vehicle."></a>
+        <figcaption>Arrangement of the flight tests.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more__list">
+      <a href="cessna.html"><strong>Cessna avionics suite overhaul</strong><span>Senior project, Southern Illinois University</span></a>
+      <a href="engine.html"><strong>Six-cylinder aircraft engine overhaul</strong><span>A&amp;P program, Orange Coast College</span></a>
+      <a href="./"><strong>Back to the first page</strong><span></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <a class="contact__mail" href="mailto:siyong.sung1@gmail.com">siyong.sung1@gmail.com</a>
+    <div class="contact__links">
+      <a href="https://github.com/siyongsung">GitHub</a>
+      <a href="https://www.linkedin.com/in/siyong-sung-693a242b0">LinkedIn</a>
+    </div>
+    <p class="contact__note">Email is the best way to reach me.</p>
+  </div>
+</footer>
+
+<dialog class="video" aria-label="Flight video">
+  <div class="video__frame"></div>
+  <div class="video__bar">
+    <span>Flight at 12.8 m/s without and with preview.</span>
+    <button type="button" data-close>Close</button>
+  </div>
+</dialog>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

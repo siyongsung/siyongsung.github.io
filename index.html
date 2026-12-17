@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siyong Sung | UAV flight control and flight testing</title>
+<meta name="description" content="Siyong Sung. Nonlinear model predictive control for multirotor UAVs, taken from simulation to flight tests against gusts. M.S., Mechanical and Aerospace Engineering, Rutgers University.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27/%3E%3Cpath d=%27M9 9l14 14M23 9L9 23%27 stroke=%27%23f1f3f4%27 stroke-width=%272.4%27 stroke-linecap=%27round%27/%3E%3Cg fill=%27none%27 stroke=%27%23f1f3f4%27 stroke-width=%272%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%273.6%27/%3E%3Ccircle cx=%2724%27 cy=%278%27 r=%273.6%27/%3E%3Ccircle cx=%278%27 cy=%2724%27 r=%273.6%27/%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%273.6%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="top__name" href="./">Siyong Sung</a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="assets/pdf/resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ FIRST SCREEN ============ -->
+<section class="hero">
+  <div class="hero__photo">
+    <img src="assets/img/fanwall.jpg" width="1338" height="1120" alt="A quadrotor hovering in front of a wall of fans, held by a yellow safety tether." fetchpriority="high">
+  </div>
+  <div class="wrap hero__text">
+    <h1>I take flight controllers from simulation to real flight.</h1>
+    <p class="hero__lead">M.S. student in Mechanical and Aerospace Engineering at Rutgers University, graduating January 2027. Before Rutgers I was an avionics technician on F-16 and KF-16 aircraft in the Republic of Korea Air Force.</p>
+    <div class="hero__actions">
+      <a class="btn btn--solid" href="https://www.youtube.com/watch?v=kmjE1RAwqes" data-video="kmjE1RAwqes">
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>
+        Watch the flight
+      </a>
+      <a class="btn" href="assets/pdf/resume.pdf">Résumé (PDF)</a>
+    </div>
+  </div>
+  <p class="hero__caption">The test vehicle hovering in front of the fan wall.</p>
+</section>
+
+<!-- ============ THESIS ============ -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>Wind-preview NMPC for gust rejection</h2>
+      <p class="section__note">M.S. thesis at Rutgers University, advised by Prof. Laurent Burlion. Defended December 2026.</p>
+    </div>
+
+    <div class="thesis__grid">
+      <div class="prose">
+        <p>A multirotor hovering near buildings or a landing pad gets hit by gusts that a feedback controller can only correct after the vehicle has already moved. If the wind is measured upstream, the controller can act before the gust arrives.</p>
+        <p>I built this idea into a nonlinear MPC and flew it against a fan-generated gust. To my knowledge it is the first flight test of a wind preview that reaches seconds ahead.</p>
+        <p class="thesis__more"><a class="btn" href="thesis.html">Read the full project</a></p>
+      </div>
+
+      <div class="compare" data-reveal>
+        <p class="compare__title">Peak position error when the wind arrives</p>
+        <p class="compare__where">12.8 m/s nominal wind, hovering 2.3 m in front of the fan wall</p>
+        <div class="compare__rows">
+          <div class="compare__row compare__row--without">
+            <div class="compare__label"><span>Without preview</span><span class="compare__value">28.6<small>cm</small></span></div>
+            <div class="compare__track"><div class="compare__bar" style="--share: 1"></div></div>
+          </div>
+          <div class="compare__row compare__row--with">
+            <div class="compare__label"><span>With preview</span><span class="compare__value">6.4<small>cm</small></span></div>
+            <div class="compare__track"><div class="compare__bar" style="--share: 0.2238"></div></div>
+          </div>
+        </div>
+        <p class="compare__foot">Across 6.4, 9.6, and 12.8 m/s the peak error fell by 62 to 78 % and the settling time by more than half. Steady-state error stayed within 1 cm.</p>
+      </div>
+    </div>
+
+    <div class="thesis__grid thesis__grid--figure">
+      <figure>
+        <a class="plate" href="assets/img/sweep-dark.png" style="display:block">
+          <img src="assets/img/sweep-dark.png" width="1335" height="1122" loading="lazy" alt="Three plots of position error over time at 6.4, 9.6 and 12.8 m/s. The dashed orange lines, without preview, dip to about minus 15, minus 25 and minus 30 cm when the wind starts. The solid blue lines, with preview, stay within a few centimetres.">
+        </a>
+        <figcaption>Position error along the wind at 6.4, 9.6, and 12.8 m/s, without and with preview, three flights each. Shaded: wind on.</figcaption>
+      </figure>
+
+      <div class="parts">
+        <a class="part" href="thesis.html#controller">
+          <h3>Controller</h3>
+          <p>A 12-state nonlinear model with the wind preview as a known input over a 2 s horizon. Solved with acados at 50 Hz on a Jetson Orin Nano, 1.7 ms per solve, alongside an unmodified PX4 flight controller.</p>
+        </a>
+        <a class="part" href="thesis.html#system-identification">
+          <h3>System identification</h3>
+          <p>Every parameter of the prediction model was measured on the vehicle from flight data, then checked against flights not used for identification.</p>
+        </a>
+        <a class="part" href="thesis.html#flight-tests">
+          <h3>Flight tests</h3>
+          <p>47 indoor flights against a WindShape fan wall under VICON motion capture. The preview was also corrupted and shortened in flight to find how much error it can carry.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HANDS-ON ============ -->
+<section class="section" id="hands-on">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>Hands-on aircraft work</h2>
+      <p class="section__note">Before graduate school I trained and worked as an aircraft technician.</p>
+    </div>
+
+    <div class="hands">
+      <article class="hand"><a href="cessna.html">
+        <div class="hand__photo"><img src="assets/img/cessna.jpg" width="1400" height="1131" loading="lazy" alt="The back of an avionics test bench: labeled wire harnesses, an emergency locator transmitter, a breaker panel and a radio stack."></div>
+        <h3>Cessna avionics suite overhaul</h3>
+        <p class="hand__where">Senior project at Southern Illinois University. Team of three.</p>
+        <p class="hand__what">The complete avionics suite of a Cessna 172-type cockpit, removed and rebuilt on a test bench. Every wire was re-run to the manuals and AC 43.13, continuity-checked, then powered up and functionally tested.</p>
+      </a></article>
+      <article class="hand"><a href="engine.html">
+        <div class="hand__photo"><img src="assets/img/engine-open.jpg" width="1000" height="1239" loading="lazy" alt="A six-cylinder aircraft engine on a stand with its crankcase open."></div>
+        <h3>Six-cylinder aircraft engine overhaul</h3>
+        <p class="hand__where">A&amp;P program at Orange Coast College. Team of four.</p>
+        <p class="hand__what">Full teardown, dimensional inspection against the manufacturer's table of limits, and reassembly of a Continental engine (O-300 series).</p>
+      </a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>About</h2>
+    </div>
+
+    <div class="about">
+      <div class="about__photo"><img src="assets/img/portrait.jpg" width="760" height="760" loading="lazy" alt="Portrait of Siyong Sung."></div>
+      <div>
+        <div class="prose">
+          <p>Before Rutgers, I earned a B.S. in Aviation Technologies (Avionics) from Southern Illinois University and an A.S. in Aviation Maintenance Technology from Orange Coast College. I also served as an avionics technician in the Republic of Korea Air Force, working on F-16/KF-16 aircraft.</p>
+          <p>What ties these together is the boundary between software and hardware. Years of hands-on avionics work, from wiring and troubleshooting to maintaining aircraft, taught me how real systems behave and fail. Graduate work in control and software taught me how to design the controllers and software that run on them. The part I care about the most is the step that is often skipped: taking a controller that works in simulation and making it work on the real vehicle.</p>
+        </div>
+
+        <dl class="facts">
+          <div>
+            <dt>Education</dt>
+            <dd>M.S., Mechanical and Aerospace Engineering<span>Rutgers University, January 2027</span></dd>
+            <dd>B.S., Aviation Technologies (Avionics)<span>Southern Illinois University, December 2024</span></dd>
+            <dd>A.S., Aviation Maintenance Technology<span>Orange Coast College, August 2020</span></dd>
+          </div>
+          <div>
+            <dt>Experience</dt>
+            <dd>Avionics technician, F-16 and KF-16<span>Republic of Korea Air Force, 19th Fighter Wing, 2021 to 2023</span></dd>
+          </div>
+          <div>
+            <dt>Licenses</dt>
+            <dd>FAA Airframe and Powerplant (A&amp;P)</dd>
+            <dd>FCC General Radiotelephone Operator License (GROL)</dd>
+            <dd>NCATT Aircraft Electronics Technician (AET)</dd>
+          </div>
+        </dl>
+
+        <div class="about__actions"><a class="btn" href="assets/pdf/resume.pdf">Résumé (PDF)</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTACT ============ -->
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <a class="contact__mail" href="mailto:siyong.sung1@gmail.com">siyong.sung1@gmail.com</a>
+    <div class="contact__links">
+      <a href="https://github.com/siyongsung">GitHub</a>
+      <a href="https://www.linkedin.com/in/siyong-sung-693a242b0">LinkedIn</a>
+    </div>
+    <p class="contact__note">Email is the best way to reach me.</p>
+  </div>
+</footer>
+
+<dialog class="video" aria-label="Flight video">
+  <div class="video__frame"></div>
+  <div class="video__bar">
+    <span>Flight at 12.8 m/s without and with preview.</span>
+    <button type="button" data-close>Close</button>
+  </div>
+</dialog>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
