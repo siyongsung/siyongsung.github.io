@@ -208,7 +208,7 @@ ul, ol { padding: 0; list-style: none; }
 .plate img { width: 100%; }
 .plate--bare { border: 0; border-radius: 0; }
 .diagram { margin-top: clamp(28px, 4vw, 48px); max-width: 760px; }
-figcaption { margin-top: 12px; color: var(--mute); font-size: 15px; line-height: 1.5; max-width: 62ch; }
+figcaption { margin: 12px auto 0; color: var(--mute); font-size: 15px; line-height: 1.5; max-width: 62ch; text-align: center; }
 
 .prose .thesis__more { margin-top: 28px; }
 .hand a { text-decoration: none; display: block; }
@@ -361,6 +361,9 @@ dialog.zoom::backdrop { background: rgba(0,0,0,.86); }
 .figures--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .figures--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .figures--wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+/* one figure by itself: the width it would have in a row of two, in the middle of the page */
+.figures--center { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.figures--center > figure { width: calc((100% - clamp(20px, 3vw, 36px)) / 2); }
 .photo { border-radius: 6px; overflow: hidden; background: var(--plate); }
 .photo img { width: 100%; }
 .photo--crop { aspect-ratio: 4 / 5; }
@@ -402,6 +405,7 @@ dialog.zoom::backdrop { background: rgba(0,0,0,.86); }
   .facts { grid-template-columns: minmax(0, 1fr); }
   .about__photo { max-width: 320px; }
   .keyfacts, .steps, .figures--2, .figures--3, .figures--wide { grid-template-columns: minmax(0, 1fr); }
+  .figures--center > figure { width: 100%; }
   .steps { gap: 22px 0; }
   .spec > div { grid-template-columns: minmax(0, 1fr); }
   .poster { aspect-ratio: 4 / 3; }
