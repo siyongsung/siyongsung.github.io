@@ -36,8 +36,11 @@ Siyong Sung의 포트폴리오 사이트입니다. 빌드 과정 없이 HTML 파
 
 ## 그림에 대해
 
-`sweep-dark.png`, `drag-dark.png`, `setup-dark.png`는 논문 그림의 밝기만 반전한 것입니다.
+`drag-dark.png`, `setup-dark.png`는 논문 그림의 밝기만 반전한 것입니다.
 선의 색상(파랑 = with preview, 주황 = without preview)과 데이터는 원본과 같습니다.
+
+`sweep.svg`(넓은 화면)와 `sweep-narrow.svg`(600 px 이하 화면)는 논문 Figure 5.1의 곡선 좌표를 그대로 꺼내서
+사이트의 글꼴과 색으로 다시 그린 것입니다. 비행 18회의 선이 하나씩 그대로 들어 있고, 평균이나 smoothing은 없습니다.
 
 ## 3D 실험실 장면에 대해
 

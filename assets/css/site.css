@@ -206,6 +206,7 @@ ul, ol { padding: 0; list-style: none; }
 
 .plate { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .plate img { width: 100%; }
+.plate--bare { border: 0; border-radius: 0; }
 figcaption { margin-top: 12px; color: var(--mute); font-size: 15px; line-height: 1.5; max-width: 62ch; }
 
 .prose .thesis__more { margin-top: 28px; }

@@ -73,8 +73,8 @@
       <p>An NMPC is only as good as its model. Before flying the wind-preview controller, every parameter of its prediction model was measured on the actual vehicle rather than taken from a datasheet.</p>
     </div>
     <dl class="spec">
-      <div><dt>Attitude response</dt><dd>The PX4 attitude loop was identified as a first-order lag from pitch-doublet flights (nine steps). Time constant: 0.25 s.</dd></div>
-      <div><dt>Drag-area</dt><dd>From the steady tilt while hovering in front of the fan wall at three wind speeds: C<sub>D</sub>A = 0.083 m². Fitting each speed separately showed the drag grows closer to v<sup>1.4</sup> than v², pointing to a rotor-drag term for future work.</dd></div>
+      <div><dt>Attitude response</dt><dd>The PX4 attitude loop was identified as a first-order lag from a pitch step-response flight.</dd></div>
+      <div><dt>Drag-area</dt><dd>From the steady tilt while hovering in front of the fan wall at three wind speeds: C<sub>D</sub>A = 0.083 m².</dd></div>
       <div><dt>Fan-wall response</dt><dd>No anemometer was available, so the vehicle itself served as the wind sensor. Inverting the drag model recovered when the wind arrives and how fast it rises, which became the preview schedule.</dd></div>
       <div><dt>Validation</dt><dd>On flights not used for identification, the model's acceleration residual in steady wind was 0.38 m/s², its 0.1 s-ahead position error 2 mm, and its pitch error 0.8°. That was good enough that the controller was flown with the drag-area deliberately off by ±30&nbsp;% to measure what the closed loop tolerates.</dd></div>
     </dl>
@@ -137,8 +137,11 @@
     <div class="section__head"><h2>Result</h2></div>
     <div class="thesis__grid thesis__grid--figure">
       <figure>
-        <a class="plate" href="assets/img/sweep-dark.png" style="display:block">
-          <img src="assets/img/sweep-dark.png" width="1335" height="1122" loading="lazy" alt="Three plots of position error over time at 6.4, 9.6 and 12.8 m/s. The dashed orange lines, without preview, dip to about minus 15, minus 25 and minus 30 cm when the wind starts. The solid blue lines, with preview, stay within a few centimetres.">
+        <a class="plate plate--bare" href="assets/img/sweep.svg" style="display:block">
+          <picture>
+            <source media="(max-width: 600px)" srcset="assets/img/sweep-narrow.svg" width="350" height="486">
+            <img src="assets/img/sweep.svg" width="646" height="552" loading="lazy" alt="Three plots of position error over time at 6.4, 9.6 and 12.8 m/s, three flights each. The orange lines, without preview, dip to about minus 16, minus 24 and minus 29 cm when the wind starts. The blue lines, with preview, stay within 10 cm there.">
+          </picture>
         </a>
         <figcaption>Position error along the wind at 6.4, 9.6, and 12.8 m/s, without and with preview. Shaded: wind on.</figcaption>
       </figure>
