@@ -326,6 +326,7 @@ dialog.zoom::backdrop { background: rgba(0,0,0,.86); }
 .page-head h1 { font-size: clamp(36px, 4.9vw, 70px); line-height: 1.05; letter-spacing: -0.012em; font-weight: 700; max-width: 17ch; }
 .page-head__lead { margin-top: 24px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: var(--soft); max-width: 54ch; }
 .page-head__title { margin-top: 14px; color: var(--mute); font-size: 16px; max-width: 62ch; }
+.page-head h1 + .page-head__title { margin-top: 24px; }
 
 .keyfacts { margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; border-top: 1px solid var(--line); padding-top: 22px; }
 .keyfacts dt { color: var(--mute); font-size: 15px; }

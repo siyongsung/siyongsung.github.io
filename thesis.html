@@ -28,7 +28,6 @@
 <section class="page-head">
   <div class="wrap">
     <h1>Wind-preview NMPC for gust rejection</h1>
-    <p class="page-head__lead">A nonlinear MPC that receives a 2 s preview of the incoming wind and tilts before the gust arrives, flight-tested on a quadrotor.</p>
     <p class="page-head__title">Thesis title: <i>Wind Preview-Based Nonlinear Model Predictive Control for Gust Disturbance Rejection in Quadrotor UAVs</i></p>
 
     <dl class="keyfacts">
@@ -38,10 +37,10 @@
     </dl>
 
     <nav class="jump" aria-label="On this page">
-      <a href="#controller">Controller</a>
-      <a href="#result">Result</a>
       <a href="#system-identification">System identification</a>
+      <a href="#controller">Controller</a>
       <a href="#flight-tests">Flight tests</a>
+      <a href="#result">Result</a>
     </nav>
 
     <figure class="media">
@@ -60,56 +59,6 @@
     <div class="prose after">
       <p>A multirotor hovering near buildings or a landing pad gets hit by gusts that a feedback controller can only correct after the vehicle has already moved. If the wind is measured upstream, the controller can act before the gust arrives.</p>
       <p>I built this idea into a nonlinear MPC and flew it against a fan-generated gust. To my knowledge it is the first flight test of a wind preview that reaches seconds ahead.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="controller">
-  <div class="wrap">
-    <div class="section__head"><h2>Controller</h2></div>
-    <dl class="spec">
-      <div><dt>Model</dt><dd>A 12-state nonlinear model: quadratic drag, first-order attitude lag, and integral states. The wind preview enters as a known input over a 2 s horizon.</dd></div>
-      <div><dt>Onboard</dt><dd>Solved with acados at 50 Hz on a Jetson Orin Nano, 1.7 ms per solve, alongside an unmodified PX4 flight controller.</dd></div>
-      <div><dt>Why nonlinear</dt><dd>A gust passes through every wind speed between zero and its peak, and a linear model is right at only one of them. In simulation the NMPC held the error below 0.5 cm where linear MPCs reached 11 to 21 cm.</dd></div>
-    </dl>
-
-    <p class="steps__title">Validation steps</p>
-    <ol class="steps">
-      <li><strong>MATLAB simulation</strong></li>
-      <li><strong>PX4 software-in-the-loop</strong></li>
-      <li><strong>47 indoor flights</strong><span>Against a fan wall at 6.4, 9.6, and 12.8 m/s.</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section" id="result">
-  <div class="wrap">
-    <div class="section__head"><h2>Result</h2></div>
-    <div class="thesis__grid thesis__grid--figure">
-      <figure>
-        <a class="plate" href="assets/img/sweep-dark.png" style="display:block">
-          <img src="assets/img/sweep-dark.png" width="1335" height="1122" loading="lazy" alt="Three plots of position error over time at 6.4, 9.6 and 12.8 m/s. The dashed orange lines, without preview, dip to about minus 15, minus 25 and minus 30 cm when the wind starts. The solid blue lines, with preview, stay within a few centimetres.">
-        </a>
-        <figcaption>Position error along the wind at 6.4, 9.6, and 12.8 m/s, without and with preview, three flights each. Shaded: wind on.</figcaption>
-      </figure>
-
-      <div>
-        <div class="compare" data-reveal>
-          <p class="compare__title">Peak position error when the wind arrives</p>
-          <p class="compare__where">12.8 m/s wind</p>
-          <div class="compare__rows">
-            <div class="compare__row compare__row--without">
-              <div class="compare__label"><span>Without preview</span><span class="compare__value">28.6<small>cm</small></span></div>
-              <div class="compare__track"><div class="compare__bar" style="--share: 1"></div></div>
-            </div>
-            <div class="compare__row compare__row--with">
-              <div class="compare__label"><span>With preview</span><span class="compare__value">6.4<small>cm</small></span></div>
-              <div class="compare__track"><div class="compare__bar" style="--share: 0.2238"></div></div>
-            </div>
-          </div>
-          <p class="compare__foot">With preview, the peak position error at wind onset fell by 62 to 78&nbsp;% and the settling time by more than half, with steady-state error within 1 cm. The preview makes the vehicle tilt earlier, not more.</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -142,6 +91,23 @@
   </div>
 </section>
 
+<section class="section" id="controller">
+  <div class="wrap">
+    <div class="section__head"><h2>Controller</h2></div>
+    <dl class="spec">
+      <div><dt>Model</dt><dd>A 12-state nonlinear translational dynamic model with a first-order attitude lag and integral states. The wind preview enters the drag term as a known input over a 2 s horizon.</dd></div>
+      <div><dt>Onboard</dt><dd>Solved with acados at 50 Hz on a Jetson Orin Nano, alongside a PX4 flight controller.</dd></div>
+    </dl>
+
+    <p class="steps__title">Validation steps</p>
+    <ol class="steps">
+      <li><strong>MATLAB simulation</strong></li>
+      <li><strong>PX4 software-in-the-loop</strong></li>
+      <li><strong>Indoor flights</strong><span>Against a fan wall at 6.4, 9.6, and 12.8 m/s.</span></li>
+    </ol>
+  </div>
+</section>
+
 <section class="section" id="flight-tests">
   <div class="wrap">
     <div class="section__head">
@@ -152,7 +118,6 @@
       <div><dt>Platform</dt><dd>Holybro X500 V2 with a Pixhawk 4 (PX4 1.17, unmodified) and a Jetson Orin Nano running the NMPC as a ROS 2 node in PX4 offboard mode. VICON motion capture is fed into PX4's estimator in place of GPS. A fan node triggers the wind wall from the controller's start signal.</dd></div>
       <div><dt>Wind</dt><dd>WindShape fan wall, 8 × 6 modules, 1.9 × 1.4 m active area. The vehicle hovers 2.3 m in front at 6.4, 9.6, and 12.8 m/s.</dd></div>
       <div><dt>Campaign</dt><dd>47 flights at identical controller settings: a wind sweep with and without preview, previews corrupted in magnitude, timing, and noise, previews shortened to 0.5 to 1.5 s, a ±30&nbsp;% drag mismatch, a 6 s gust pulse, and headings of 45° and 90°.</dd></div>
-      <div><dt>Findings</dt><dd>The benefit was lost once the preview overestimated the wind by 25 to 50&nbsp;%, nearly lost when it was 1.5 s late, and unaffected by a preview 0.5 s early. A preview reaching 1 s ahead (about 13 m upstream at 12.8 m/s) gave nearly the whole benefit. These are the accuracy and range an upstream wind sensor would have to provide.</dd></div>
     </dl>
     <div class="figures figures--2">
       <figure>
@@ -164,6 +129,41 @@
         <figcaption>Arrangement of the flight tests.</figcaption>
       </figure>
     </div>
+  </div>
+</section>
+
+<section class="section" id="result">
+  <div class="wrap">
+    <div class="section__head"><h2>Result</h2></div>
+    <div class="thesis__grid thesis__grid--figure">
+      <figure>
+        <a class="plate" href="assets/img/sweep-dark.png" style="display:block">
+          <img src="assets/img/sweep-dark.png" width="1335" height="1122" loading="lazy" alt="Three plots of position error over time at 6.4, 9.6 and 12.8 m/s. The dashed orange lines, without preview, dip to about minus 15, minus 25 and minus 30 cm when the wind starts. The solid blue lines, with preview, stay within a few centimetres.">
+        </a>
+        <figcaption>Position error along the wind at 6.4, 9.6, and 12.8 m/s, without and with preview. Shaded: wind on.</figcaption>
+      </figure>
+
+      <div>
+        <div class="compare" data-reveal>
+          <p class="compare__title">Peak position error when the wind arrives</p>
+          <p class="compare__where">12.8 m/s wind</p>
+          <div class="compare__rows">
+            <div class="compare__row compare__row--without">
+              <div class="compare__label"><span>Without preview</span><span class="compare__value">28.6<small>cm</small></span></div>
+              <div class="compare__track"><div class="compare__bar" style="--share: 1"></div></div>
+            </div>
+            <div class="compare__row compare__row--with">
+              <div class="compare__label"><span>With preview</span><span class="compare__value">6.4<small>cm</small></span></div>
+              <div class="compare__track"><div class="compare__bar" style="--share: 0.2238"></div></div>
+            </div>
+          </div>
+          <p class="compare__foot">With preview, the peak position error at wind onset fell by 62 to 78&nbsp;%. The preview makes the vehicle tilt earlier, not more.</p>
+        </div>
+      </div>
+    </div>
+    <dl class="spec">
+      <div><dt>Findings</dt><dd>The benefit was lost once the preview overestimated the wind by 25 to 50&nbsp;%, nearly lost when it was 1.5 s late, and unaffected by a preview 0.5 s early. A preview reaching 1 s ahead (about 13 m upstream at 12.8 m/s) gave nearly the whole benefit. These are the accuracy and range an upstream wind sensor would have to provide.</dd></div>
+    </dl>
   </div>
 </section>
 
