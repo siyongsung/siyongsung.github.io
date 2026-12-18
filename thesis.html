@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wind-preview NMPC for gust rejection | Siyong Sung</title>
+<title>Wind-Preview NMPC for Gust Rejection | Siyong Sung</title>
 <meta name="description" content="M.S. thesis: a nonlinear MPC that receives a 2 s preview of the incoming wind, flight-tested on a quadrotor against a fan wall.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27/%3E%3Cpath d=%27M9 9l14 14M23 9L9 23%27 stroke=%27%23f1f3f4%27 stroke-width=%272.4%27 stroke-linecap=%27round%27/%3E%3Cg fill=%27none%27 stroke=%27%23f1f3f4%27 stroke-width=%272%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%273.6%27/%3E%3Ccircle cx=%2724%27 cy=%278%27 r=%273.6%27/%3E%3Ccircle cx=%278%27 cy=%2724%27 r=%273.6%27/%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%273.6%27/%3E%3C/g%3E%3C/svg%3E">
@@ -27,7 +27,7 @@
 <main id="main">
 <section class="page-head">
   <div class="wrap">
-    <h1>Wind-preview NMPC for gust rejection</h1>
+    <h1>Wind-Preview NMPC for Gust Rejection</h1>
     <p class="page-head__title">Thesis title: <i>Wind Preview-Based Nonlinear Model Predictive Control for Gust Disturbance Rejection in Quadrotor UAVs</i></p>
 
     <dl class="keyfacts">
@@ -37,9 +37,9 @@
     </dl>
 
     <nav class="jump" aria-label="On this page">
-      <a href="#system-identification">System identification</a>
+      <a href="#system-identification">System Identification</a>
       <a href="#controller">Controller</a>
-      <a href="#flight-tests">Flight tests</a>
+      <a href="#flight-tests">Flight Tests</a>
       <a href="#result">Result</a>
     </nav>
 
@@ -55,7 +55,7 @@
 
 <section class="section" id="problem">
   <div class="wrap">
-    <div class="section__head"><h2>The problem</h2></div>
+    <div class="section__head"><h2>The Problem</h2></div>
     <div class="prose after">
       <p>A multirotor hovering near buildings or a landing pad gets hit by gusts that a feedback controller can only correct after the vehicle has already moved. If the wind is measured upstream, the controller can act before the gust arrives.</p>
       <p>I built this idea into a nonlinear MPC and flew it against a fan-generated gust. To my knowledge it is the first flight test of a wind preview that reaches seconds ahead.</p>
@@ -66,7 +66,7 @@
 <section class="section" id="system-identification">
   <div class="wrap">
     <div class="section__head">
-      <h2>System identification</h2>
+      <h2>System Identification</h2>
       <p class="section__note">Measuring the drag coefficient, attitude response, and hover thrust from flight data.</p>
     </div>
     <div class="prose after">
@@ -114,7 +114,7 @@
 <section class="section" id="flight-tests">
   <div class="wrap">
     <div class="section__head">
-      <h2>Flight tests</h2>
+      <h2>Flight Tests</h2>
     </div>
     <dl class="spec">
       <div><dt>Platform</dt><dd>Holybro X500 V2 with a Pixhawk 4 and a Jetson Orin Nano running the NMPC as a ROS 2 node in PX4 offboard mode. VICON motion capture is fed into PX4's estimator in place of GPS.</dd></div>
