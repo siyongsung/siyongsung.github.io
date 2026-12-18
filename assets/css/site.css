@@ -208,12 +208,6 @@ ul, ol { padding: 0; list-style: none; }
 .plate img { width: 100%; }
 figcaption { margin-top: 12px; color: var(--mute); font-size: 15px; line-height: 1.5; max-width: 62ch; }
 
-.parts { display: grid; gap: 0; }
-.part { display: block; padding: 22px 0; border-top: 1px solid var(--line); text-decoration: none; }
-.part:last-child { border-bottom: 1px solid var(--line); }
-.part h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
-.part p { margin-top: 8px; color: var(--soft); font-size: 16px; line-height: 1.55; }
-a.part:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .prose .thesis__more { margin-top: 28px; }
 .hand a { text-decoration: none; display: block; }
 .hand a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
@@ -252,7 +246,6 @@ dialog.video::backdrop { background: rgba(0,0,0,.82); }
 
 /* ---------- lab scene: the flights replayed in 3D ---------- */
 .lab { margin-top: clamp(36px, 5vw, 64px); }
-.lab figcaption { max-width: 78ch; }
 .lab__stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
 .lab__still, .lab__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lab__still { object-fit: cover; }
@@ -317,8 +310,6 @@ dialog.video::backdrop { background: rgba(0,0,0,.82); }
 .lab__events { position: relative; height: 20px; margin-top: 6px; font-size: 13px; line-height: 20px; color: var(--mute); }
 .lab__events li { position: absolute; left: calc(7px + (100% - 14px) * var(--at-n, 0)); transform: translateX(-50%); white-space: nowrap; }
 .lab__events li::before { content: ""; position: absolute; left: 50%; top: -11px; width: 1px; height: 7px; background: var(--mute); }
-.thesis__after { margin-top: clamp(36px, 5vw, 64px); }
-.thesis__after .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 56px); }
 
 /* enlarged figure */
 a.plate { cursor: zoom-in; }
@@ -397,7 +388,6 @@ dialog.zoom::backdrop { background: rgba(0,0,0,.86); }
   .hero__text { padding-block: 20px 24px; margin-top: 0; }
   .hero__caption { position: static; transform: none; text-align: left; white-space: normal; margin: 0 var(--gutter); max-width: none; }
   .section__head, .thesis__grid, .thesis__grid--figure, .hands, .about { grid-template-columns: minmax(0, 1fr); }
-  .thesis__after .parts { grid-template-columns: minmax(0, 1fr); }
   .lab__stage { aspect-ratio: 4 / 3; }
   .lab__still { object-position: 30% 50%; }
   .lab__events li:first-child span { display: none; }
