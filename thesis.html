@@ -67,10 +67,10 @@
   <div class="wrap">
     <div class="section__head">
       <h2>System identification</h2>
-      <p class="section__note">Measuring the drag, attitude response, and hover thrust of a Holybro X500 from flight data.</p>
+      <p class="section__note">Measuring the drag coefficient, attitude response, and hover thrust from flight data.</p>
     </div>
     <div class="prose after">
-      <p>An NMPC is only as good as its model. Before flying the wind-preview controller, every parameter of its prediction model was measured on the actual vehicle rather than taken from a datasheet, and the model was checked against separate flights.</p>
+      <p>An NMPC is only as good as its model. Before flying the wind-preview controller, every parameter of its prediction model was measured on the actual vehicle rather than taken from a datasheet.</p>
     </div>
     <dl class="spec">
       <div><dt>Attitude response</dt><dd>The PX4 attitude loop was identified as a first-order lag from pitch-doublet flights (nine steps). Time constant: 0.25 s.</dd></div>
