@@ -59,34 +59,66 @@ ul, ol { padding: 0; list-style: none; }
 /* The text block rests one section gap above the bottom edge, and the first section starts at
    that edge with no space of its own, so the blank above its rule is the same as above every
    other section whatever the window size or the length of the text. */
-.hero { position: relative; min-height: clamp(600px, min(94svh, 78vw), 900px); display: flex; align-items: flex-end; overflow: hidden;
-  --shot-y: min(51%, 49svh); --shot-h: min(max(113%, 41vw), 80vw); }
-/* The vehicle sits at 46.6 % across and 75 % down the photo. The photo is placed so that
-   this point lands on the middle of the right half of the first screen, and its left and
-   bottom edges fade into the black page. The height follows the screen height; 80vw keeps
-   the vehicle clear of the text in a narrow window, 41vw keeps the photo reaching the right
-   edge on a very wide one. */
+.hero { position: relative; min-height: var(--hero-h); display: flex; align-items: flex-end; overflow: hidden;
+  --hero-h: clamp(600px, min(94svh, 78vw), 900px);
+  --h1: clamp(27px, 2.95vw, 49px);
+  --lead: clamp(18px, 1.5vw, 21px);
+  /* The picture. In the photo the vehicle's point is 46.6 % across and 75 % down, and the fan wall
+     begins 8.07 % in from the left; left of that is the dark wall of the room. The page stays plain
+     black to the end of the text, the dark wall comes out of the black, and the fan wall starts
+     with its own edge. The vehicle stands halfway between that edge and the right side of the
+     screen. Lengths across the screen, from its left side:
+     --text-edge  where the text column ends (the wider of the headline's box and the lead's) plus 16px
+     --shot-w     width of the photo: as large as the height of the first screen allows, smaller where
+                  the space beside the text is too narrow for the vehicle to stand in the middle, and
+                  never so small that the top of the fan wall comes into view
+     --shot-y     how far down the vehicle stands (a share of the first screen's height, so for use in
+                  'top' only): near the middle, higher in a low window so that the photo ends above
+                  the caption
+     --shot-x     where the vehicle stands. On a very wide screen the photo starts at most 120px after
+                  the text; it then ends before the screen does and its right side fades out, as far
+                  from the vehicle as the fan wall's edge is on the left
+     --fade-0, --fade-w   where the black gives way on the left, and over what width
+     --fade-r     where the fade on the right begins (at the screen's edge, out of sight, unless the
+                  screen is very wide) */
+  --text-edge: calc(max(var(--gutter), (100% - var(--wrap)) / 2) + max(11.8 * var(--h1), min(26.65 * var(--lead), 40vw)) + 16px);
+  --shot-w: max(var(--hero-h), min(1.35 * var(--hero-h), (100% - var(--text-edge) + 8px) / 0.8513));
+  --shot-x: min(max((var(--text-edge) + 100% + 0.0807 * var(--shot-w)) / 2, 100% - 0.3853 * var(--shot-w) + 4px), var(--text-edge) + 120px + 0.466 * var(--shot-w));
+  --shot-y: min(51%, 49svh, 100% - var(--section-gap) - 27px - 0.2825 * var(--hero-h));
+  --fade-0: max(var(--text-edge), var(--shot-x) - 0.466 * var(--shot-w) + 4px);
+  --fade-w: calc(0.0807 * var(--shot-w));
+  --fade-r: calc(2 * var(--shot-x) - var(--fade-0) - var(--fade-w)); }
 .hero__photo { position: absolute; inset: 0; overflow: hidden; }
-.hero__shot { position: absolute; left: 74%; top: var(--shot-y); height: var(--shot-h); aspect-ratio: 1338 / 1120; transform: translate(-46.6%, -75%); }
+.hero__shot { position: absolute; left: var(--shot-x); top: var(--shot-y); width: var(--shot-w); aspect-ratio: 1338 / 1120; transform: translate(-46.6%, -75%); }
 .hero__shot img { width: 100%; height: 100%; }
-/* The fade is 2px larger than the photo and solid black along its rim. The photo lands on a
-   fraction of a pixel, and without the overlap its last row of pixels shows as a thin line. */
+/* The rim is 2px larger than the photo and solid black along its right and bottom edges. The photo
+   lands on a fraction of a pixel, and without the overlap its last row of pixels shows as a thin line. */
 .hero__shot::after {
   content: ""; position: absolute; inset: -2px;
   background:
-    linear-gradient(to right, #000 0%, #000 6%, rgba(0,0,0,0) 26%),
     linear-gradient(to left, #000 0, #000 4px, rgba(0,0,0,0) 5%),
     linear-gradient(to top, #000 0, #000 4px, rgba(0,0,0,0) 8%);
 }
+/* Over the photo: the black on the left giving way in an eased ramp, the same ramp mirrored on the
+   right, the bottom edge, and a band behind the header that is nearly black, because the tether
+   in the photo runs straight up behind the links at most window widths. */
 .hero__photo::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(to bottom, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 20%),
+    linear-gradient(to right, #000 var(--fade-0),
+      rgba(0,0,0,.939) calc(var(--fade-0) + .15 * var(--fade-w)), rgba(0,0,0,.784) calc(var(--fade-0) + .3 * var(--fade-w)),
+      rgba(0,0,0,.5) calc(var(--fade-0) + .5 * var(--fade-w)), rgba(0,0,0,.216) calc(var(--fade-0) + .7 * var(--fade-w)),
+      rgba(0,0,0,.061) calc(var(--fade-0) + .85 * var(--fade-w)), rgba(0,0,0,0) calc(var(--fade-0) + var(--fade-w))),
+    linear-gradient(to right, rgba(0,0,0,0) var(--fade-r),
+      rgba(0,0,0,.061) calc(var(--fade-r) + .15 * var(--fade-w)), rgba(0,0,0,.216) calc(var(--fade-r) + .3 * var(--fade-w)),
+      rgba(0,0,0,.5) calc(var(--fade-r) + .5 * var(--fade-w)), rgba(0,0,0,.784) calc(var(--fade-r) + .7 * var(--fade-w)),
+      rgba(0,0,0,.939) calc(var(--fade-r) + .85 * var(--fade-w)), #000 calc(var(--fade-r) + var(--fade-w))),
+    linear-gradient(to bottom, rgba(0,0,0,.94) 0, rgba(0,0,0,.9) 60px, rgba(0,0,0,.55) 100px, rgba(0,0,0,.2) 140px, rgba(0,0,0,0) 180px),
     linear-gradient(to top, #000 0, rgba(0,0,0,0) 72px);
 }
 .hero__text { position: relative; z-index: 2; padding-block: 120px var(--section-gap); }
 /* The headline is one sentence in regular weight: the two ends of the path in colour, the last clause dimmed. */
-.hero h1 { font-size: clamp(27px, 2.95vw, 49px); line-height: 1.2; letter-spacing: -0.01em; font-weight: 400; max-width: 11.8em; }
+.hero h1 { font-size: var(--h1); line-height: 1.2; letter-spacing: -0.01em; font-weight: 400; max-width: 11.8em; }
 .hero h1 .dim { color: #838a91; }
 .hero h1 .hl--a { color: var(--without); }
 .hero h1 .hl--b { color: var(--with); }
@@ -95,16 +127,18 @@ ul, ol { padding: 0; list-style: none; }
   .hero h1 .hl--a { background-image: linear-gradient(90deg, #ffb45c, #e66026); }
   .hero h1 .hl--b { background-image: linear-gradient(90deg, #42b4ff, #7fe3ff); }
 }
-.hero__lead { margin-top: 28px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: var(--soft); max-width: 41ch; }
+/* 41ch is 26.65em in this typeface; the picture's rules above count on that number */
+.hero__lead { margin-top: 28px; font-size: var(--lead); line-height: 1.55; color: var(--soft); max-width: 41ch; }
 @media (min-width: 861px) { .hero__lead { max-width: min(41ch, 40vw); } }
 .hero__actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
-/* The caption stands on the same line as the buttons: its letters rest level with the buttons'
-   bottom edge, which is one section gap above the hero's bottom edge. Where the browser can end
-   the caption's box at the baseline, the two edges are simply set equal. Elsewhere 6px stands in
-   for the distance from the baseline to the bottom of the box (B612 at 14px on a 21px line),
-   which is right at 100 % display scaling and up to a pixel off at others. */
-.hero__caption { position: absolute; z-index: 2; right: var(--gutter); bottom: calc(var(--section-gap) - 6px);
-  font-size: 14px; line-height: 21px; color: var(--mute); text-align: right; }
+/* The caption is centred under the vehicle and stands on the same line as the buttons: its letters
+   rest level with the buttons' bottom edge, which is one section gap above the hero's bottom
+   edge. Where the browser can end the caption's box at the baseline, the two edges are simply
+   set equal. Elsewhere 6px stands in for the distance from the baseline to the bottom of the box
+   (B612 at 14px on a 21px line), which is right at 100 % display scaling and up to a pixel off
+   at others. */
+.hero__caption { position: absolute; z-index: 2; left: var(--shot-x); transform: translateX(-50%); bottom: calc(var(--section-gap) - 6px);
+  font-size: 14px; line-height: 21px; color: var(--mute); text-align: center; white-space: nowrap; }
 @media (min-width: 861px) {
   @supports (text-box-trim: trim-end) {
     .hero__caption { text-box-trim: trim-end; text-box-edge: cap alphabetic; bottom: var(--section-gap); }
@@ -340,7 +374,7 @@ dialog.zoom::backdrop { background: rgba(0,0,0,.86); }
   .top { padding-block: 18px; }
   .hero { display: block; min-height: 0; }
   .hero__photo { position: relative; inset: auto; width: 100%; height: 62svh; min-height: 380px; max-height: 620px; }
-  .hero__shot { inset: 0; left: 0; top: 0; height: auto; aspect-ratio: auto; transform: none; }
+  .hero__shot { inset: 0; width: auto; aspect-ratio: auto; transform: none; }
   .hero__shot img { object-fit: cover; object-position: 46% 100%; }
   .hero__shot::after { background: none; }
   .hero__photo::after {
@@ -349,7 +383,7 @@ dialog.zoom::backdrop { background: rgba(0,0,0,.86); }
       linear-gradient(to bottom, rgba(0,0,0,.65) 0%, rgba(0,0,0,0) 22%);
   }
   .hero__text { padding-block: 20px 24px; margin-top: 0; }
-  .hero__caption { position: static; text-align: left; margin: 0 var(--gutter); max-width: none; }
+  .hero__caption { position: static; transform: none; text-align: left; white-space: normal; margin: 0 var(--gutter); max-width: none; }
   .section__head, .thesis__grid, .thesis__grid--figure, .hands, .about { grid-template-columns: minmax(0, 1fr); }
   .thesis__after .parts { grid-template-columns: minmax(0, 1fr); }
   .lab__stage { aspect-ratio: 4 / 3; }
