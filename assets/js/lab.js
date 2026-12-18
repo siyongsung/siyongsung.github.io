@@ -19,7 +19,7 @@
 
   /* ---------------------------------------------------------------- numbers of the experiment */
   var T0 = DATA.t0, DT = DATA.dt, T1 = T0 + (DATA.n - 1) * DT;
-  var FAN_CMD = 3.0, ARRIVE = 5.4, RATE = 4.9, V_NOM = 12.8;     /* fan command, scheduled arrival, rise, nominal speed */
+  var FAN_CMD = 3.0, ARRIVE = 5.4, RATE = 4.9, V_NOM = 12.8;     /* fan command, scheduled arrival, rise, full speed */
   var FULL = ARRIVE + V_NOM / RATE;
   var HOVER_Y = 1.0, WALL_X = 2.3;
   var PEAK_ON = 0.064, PEAK_OFF = 0.286;                         /* m, mean peak displacement over three flights */
