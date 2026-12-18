@@ -79,14 +79,39 @@
       </div>
     </div>
 
-    <div class="thesis__grid thesis__grid--figure">
-      <figure>
-        <a class="plate" href="assets/img/sweep-dark.png" style="display:block">
-          <img src="assets/img/sweep-dark.png" width="1335" height="1122" loading="lazy" alt="Three plots of position error over time at 6.4, 9.6 and 12.8 m/s. The dashed orange lines, without preview, dip to about minus 15, minus 25 and minus 30 cm when the wind starts. The solid blue lines, with preview, stay within a few centimetres.">
-        </a>
-        <figcaption>Position error along the wind at 6.4, 9.6, and 12.8 m/s, without and with preview, three flights each. Shaded: wind on.</figcaption>
-      </figure>
+    <figure class="lab" data-lab>
+      <div class="lab__stage">
+        <img class="lab__still" src="assets/img/lab-128.jpg" width="1760" height="990" loading="lazy" alt="A 3D model of the lab at the moment of the largest push. Two copies of a quadrotor hover in front of a wall of fans, both tilted into the wind. The one flown with preview has stayed within 6.4 cm of its hover point. The one flown without preview, drawn as an orange outline, has been pushed 28.6 cm downwind.">
+        <canvas aria-hidden="true"></canvas>
+        <div class="lab__labels" aria-hidden="true"></div>
+        <ul class="lab__legend">
+          <li class="lab__key lab__key--with">With preview</li>
+          <li class="lab__key lab__key--without">Without preview</li>
+        </ul>
+        <p class="lab__readout" aria-hidden="true">Nominal wind <b><span data-lab-wind>12.8</span> m/s</b></p>
+      </div>
+      <div class="lab__bar" hidden>
+        <div class="lab__trace-wrap" aria-hidden="true">
+          <p class="lab__trace-title">Position error along the wind</p>
+          <div class="lab__trace" data-lab-trace><span class="lab__trace-zero">hover point</span><span class="lab__trace-scale"></span><i class="lab__trace-now"></i></div>
+        </div>
+        <button class="lab__play" type="button" data-lab-play aria-label="Play">
+          <svg class="lab__icon-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5l8.5 5.5-8.5 5.5z" fill="currentColor"/></svg>
+          <svg class="lab__icon-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg>
+        </button>
+        <div class="lab__time">
+          <input type="range" data-lab-time aria-label="Time in the flight" min="2.6" max="16" step="0.02" value="2.6">
+          <ol class="lab__events" aria-hidden="true">
+            <li data-lab-at="fan"><span>fan on</span></li>
+            <li data-lab-at="arrive"><span>wind arrives</span></li>
+            <li data-lab-at="full"><span>12.8 m/s</span></li>
+          </ol>
+        </div>
+      </div>
+      <figcaption>Two flights at 12.8 m/s, replayed together at real speed in a simplified model of the lab. Position, height and attitude of both vehicles are from the flight logs. The two lengths are the means of three flights. Drag to look around.</figcaption>
+    </figure>
 
+    <div class="thesis__after">
       <div class="parts">
         <a class="part" href="thesis.html#controller">
           <h3>Controller</h3>
@@ -193,5 +218,7 @@
 </dialog>
 
 <script src="assets/js/site.js"></script>
+<script src="assets/js/lab-data.js" defer></script>
+<script src="assets/js/lab.js" defer></script>
 </body>
 </html>

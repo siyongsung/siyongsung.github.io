@@ -12,6 +12,8 @@ Siyong Sung의 포트폴리오 사이트입니다. 빌드 과정 없이 HTML 파
 | `engine.html` | Six-cylinder aircraft engine overhaul |
 | `assets/css/site.css` | 색, 글꼴, 배치 |
 | `assets/js/site.js` | 영상 재생 창, 막대 그래프 움직임 |
+| `assets/js/lab.js` | 첫 페이지의 3D 실험실 장면 (WebGL, 외부 라이브러리 없음) |
+| `assets/js/lab-data.js` | 그 장면이 재생하는 12.8 m/s 비행 두 개의 데이터 |
 | `assets/img/` | 사진과 그림 |
 | `assets/pdf/resume.pdf` | Résumé |
 | `assets/fonts/` | 글꼴 파일 (B612, SIL Open Font License) |
@@ -28,3 +30,16 @@ Siyong Sung의 포트폴리오 사이트입니다. 빌드 과정 없이 HTML 파
 
 `sweep-dark.png`, `drag-dark.png`, `setup-dark.png`는 논문 그림의 밝기만 반전한 것입니다.
 선의 색상(파랑 = with preview, 주황 = without preview)과 데이터는 원본과 같습니다.
+
+## 3D 실험실 장면에 대해
+
+첫 페이지의 3D 장면은 12.8 m/s 비행 두 개(with preview run06, without preview run06)를 실제 속도로 같이 재생합니다.
+
+- 두 기체의 위치(바람 방향, 옆, 높이)와 자세(roll, pitch, yaw)는 모두 flight log 값입니다 (50 Hz, 2.6 s부터 16.0 s까지).
+  `assets/js/lab-data.js` 맨 위에 어떤 log인지와 단위가 적혀 있습니다.
+- 장면 아래의 선 그래프는 같은 두 비행의 바람 방향 위치 오차(log 값)입니다. 점선이 hover 지점이고, 아래쪽이 바람에 밀린 방향입니다.
+  그래프를 누르거나 끌면 그 시각으로 이동합니다.
+- 화면에 적힌 28.6 cm와 6.4 cm는 논문 Table 5.1의 세 비행 평균입니다. 재생되는 두 비행의 peak는 29.05 cm와 6.44 cm입니다.
+- 기체, fan wall, 거리 2.3 m는 실제 비율입니다. 방 크기와 카메라 위치는 단순화한 것입니다.
+- "preview: wind in ..." 표시는 controller의 horizon 2 s 안에 바람 schedule이 들어온 때부터 나옵니다.
+- WebGL이 안 되는 브라우저에서는 `assets/img/lab-128.jpg` 그림이 대신 보입니다.
