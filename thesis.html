@@ -95,6 +95,13 @@
       <div><dt>Onboard</dt><dd>Solved with acados at 50 Hz on a Jetson Orin Nano, alongside a PX4 flight controller.</dd></div>
     </dl>
 
+    <figure class="diagram">
+      <a class="plate plate--bare" href="assets/img/cascade.svg" style="display:block">
+        <img src="assets/img/cascade.svg" width="760" height="390" loading="lazy" alt="Block diagram of the control loop. The NMPC on the companion computer runs at 50 Hz, takes the position reference and the wind preview, and sends thrust and attitude commands to the PX4 flight controller. PX4's attitude control, at 250 Hz and 1 kHz, sends motor commands to the quadrotor, on which the wind acts. PX4's state estimator takes position and heading from VICON and acceleration and angular rate from the vehicle, and returns the attitude to the attitude control and position, velocity and attitude to the NMPC.">
+      </a>
+      <figcaption>Control cascade.</figcaption>
+    </figure>
+
     <p class="steps__title">Validation steps</p>
     <ol class="steps">
       <li><strong>MATLAB simulation</strong></li>
@@ -160,7 +167,7 @@
       </div>
     </div>
     <dl class="spec">
-      <div><dt>Findings</dt><dd>The benefit was lost once the preview overestimated the wind by 25 to 50&nbsp;%, nearly lost when it was 1.5 s late, and unaffected by a preview 0.5 s early. A preview reaching 1 s ahead (about 13 m upstream at 12.8 m/s) gave nearly the whole benefit. These are the accuracy and range an upstream wind sensor would have to provide.</dd></div>
+      <div><dt>Findings</dt><dd>The benefit was lost once the preview overestimated the wind by 25 to 50&nbsp;%, and nearly lost when it was 1.5 s late. It was unaffected by a preview 0.5 s early. This is the accuracy an upstream wind sensor would have to provide for this vehicle.</dd></div>
     </dl>
   </div>
 </section>

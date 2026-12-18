@@ -38,6 +38,9 @@ Siyong Sung의 포트폴리오 사이트입니다. 빌드 과정 없이 HTML 파
 
 `setup-dark.png`는 논문 그림의 밝기만 반전한 것입니다.
 
+`cascade.svg`는 control cascade 그림(PDF)의 상자, 선, 화살표 위치를 그대로 쓰고
+글꼴과 색만 사이트에 맞게 다시 그린 것입니다.
+
 `sweep.svg`(넓은 화면)와 `sweep-narrow.svg`(600 px 이하 화면)는 논문 Figure 5.1의 곡선 좌표를 그대로 꺼내서
 사이트의 글꼴과 색으로 다시 그린 것입니다. 비행 18회의 선이 하나씩 그대로 들어 있고, 평균이나 smoothing은 없습니다.
 
