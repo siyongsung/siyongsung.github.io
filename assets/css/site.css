@@ -117,6 +117,9 @@ ul, ol { padding: 0; list-style: none; }
     linear-gradient(to top, #000 0, rgba(0,0,0,0) 72px);
 }
 .hero__text { position: relative; z-index: 2; padding-block: 120px var(--section-gap); }
+/* On a desktop the headline, the lead and the buttons are drawn a quarter of a section gap higher
+   than the line they rest on. Nothing else moves with them. */
+@media (min-width: 861px) { .hero__text { bottom: calc(var(--section-gap) * 0.25); } }
 /* The headline is one sentence in regular weight: the two ends of the path in colour, the last clause dimmed. */
 .hero h1 { font-size: var(--h1); line-height: 1.2; letter-spacing: -0.01em; font-weight: 400; max-width: 11.8em; }
 .hero h1 .dim { color: #838a91; }
@@ -131,12 +134,11 @@ ul, ol { padding: 0; list-style: none; }
 .hero__lead { margin-top: 28px; font-size: var(--lead); line-height: 1.55; color: var(--soft); max-width: 41ch; }
 @media (min-width: 861px) { .hero__lead { max-width: min(41ch, 40vw); } }
 .hero__actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
-/* The caption is centred under the vehicle and stands on the same line as the buttons: its letters
-   rest level with the buttons' bottom edge, which is one section gap above the hero's bottom
-   edge. Where the browser can end the caption's box at the baseline, the two edges are simply
-   set equal. Elsewhere 6px stands in for the distance from the baseline to the bottom of the box
-   (B612 at 14px on a 21px line), which is right at 100 % display scaling and up to a pixel off
-   at others. */
+/* The caption is centred under the vehicle. Its letters rest one section gap above the hero's
+   bottom edge, the line the text block rests on before it is drawn higher. Where the browser can
+   end the caption's box at the baseline, its bottom is simply set to that line. Elsewhere 6px
+   stands in for the distance from the baseline to the bottom of the box (B612 at 14px on a 21px
+   line), which is right at 100 % display scaling and up to a pixel off at others. */
 .hero__caption { position: absolute; z-index: 2; left: var(--shot-x); transform: translateX(-50%); bottom: calc(var(--section-gap) - 6px);
   font-size: 14px; line-height: 21px; color: var(--mute); text-align: center; white-space: nowrap; }
 @media (min-width: 861px) {
