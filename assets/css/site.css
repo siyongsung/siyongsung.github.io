@@ -54,6 +54,9 @@ ul, ol { padding: 0; list-style: none; }
 .top__nav { display: flex; gap: clamp(18px, 3vw, 36px); font-size: 16px; }
 .top__nav a { text-decoration: none; padding-block: 6px; }
 .top__nav a:hover { text-decoration: underline; }
+/* "About Me" is shortened to "About" on a narrow phone, where the longer label would push the
+   name and the links onto two lines. */
+@media (max-width: 400px) { .top__more { display: none; } }
 
 /* ---------- hero ---------- */
 /* The frame of the text block ends one section gap above the hero's bottom edge. What follows the

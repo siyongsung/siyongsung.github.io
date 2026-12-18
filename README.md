@@ -6,7 +6,7 @@ Siyong Sung의 포트폴리오 사이트입니다. 빌드 과정 없이 HTML 파
 
 | 파일 | 내용 |
 | --- | --- |
-| `index.html` | 첫 페이지 (첫 화면, thesis 요약, hands-on, About, 연락처) |
+| `index.html` | 첫 페이지 (첫 화면, thesis 요약, hands-on, About Me, 연락처) |
 | `thesis.html` | Wind-preview NMPC 프로젝트 상세 |
 | `cessna.html` | Cessna avionics suite overhaul |
 | `engine.html` | Six-cylinder aircraft engine overhaul |
@@ -22,6 +22,8 @@ Siyong Sung의 포트폴리오 사이트입니다. 빌드 과정 없이 HTML 파
 
 - 글 고치기: 해당 `.html` 파일을 열고 연필 아이콘을 눌러 글자만 바꾼 뒤 Commit changes.
   `<`와 `>` 사이에 있는 것은 건드리지 않습니다.
+- 맨 위 메뉴: 네 페이지(`index.html`, `thesis.html`, `cessna.html`, `engine.html`)에 같은 줄이 하나씩 있습니다.
+  `About<span class="top__more"> Me</span>`의 ` Me`는 폭 400 px 이하인 폰에서는 숨겨져 "About"으로 보입니다 (이름과 메뉴가 두 줄로 밀리지 않게).
 - 첫 화면 문장: `index.html`의 `<h1>` 안에 있습니다. 색이 들어간 단어는 `<span class="hl ...">`와 `</span>` 사이, 회색 부분은 `<span class="dim">` 안의 글자입니다.
 - 첫 화면 밑의 경로 네 칸: `index.html`의 `path__list` 안에 한 줄에 한 칸씩 있습니다 (연도, 제목, 설명 순서).
   컴퓨터 화면에서는 스크롤 없이 다 보이도록 버튼 밑의 빈칸 안으로 반쯤 올려 두었습니다 (`site.css`의 `.hero + .path`).
