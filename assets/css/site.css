@@ -56,9 +56,9 @@ ul, ol { padding: 0; list-style: none; }
 .top__nav a:hover { text-decoration: underline; }
 
 /* ---------- hero ---------- */
-/* The text block rests one section gap above the bottom edge, and the first section starts at
-   that edge with no space of its own, so the blank above its rule is the same as above every
-   other section whatever the window size or the length of the text. */
+/* The frame of the text block ends one section gap above the hero's bottom edge. What follows the
+   hero starts at that edge with no space of its own; on a desktop that is the path strip, pulled
+   half a gap up into it (see .hero + .path further down). */
 .hero { position: relative; min-height: var(--hero-h); display: flex; align-items: flex-end; overflow: hidden;
   --hero-h: clamp(600px, min(94svh, 78vw), 900px);
   --h1: clamp(27px, 2.95vw, 49px);
@@ -117,9 +117,16 @@ ul, ol { padding: 0; list-style: none; }
     linear-gradient(to top, #000 0, rgba(0,0,0,0) 72px);
 }
 .hero__text { position: relative; z-index: 2; padding-block: 120px var(--section-gap); }
-/* On a desktop the headline, the lead and the buttons are drawn a quarter of a section gap higher
-   than the line they rest on. Nothing else moves with them. */
-@media (min-width: 861px) { .hero__text { bottom: calc(var(--section-gap) * 0.25); } }
+/* On a desktop the headline, the lead and the buttons do not rest on that bottom line. The space
+   left over between the two paddings is split three parts above them to two below, which puts
+   the middle of the block at about the vehicle's height. In a window too low to leave any space
+   they rest on the line as before. Nothing else moves with them. */
+@media (min-width: 861px) {
+  .hero__text { align-self: stretch; display: flex; flex-direction: column; }
+  .hero__text::before, .hero__text::after { content: ""; }
+  .hero__text::before { flex: 3 1 0; }
+  .hero__text::after { flex: 2 1 0; }
+}
 /* The headline is one sentence in regular weight: the two ends of the path in colour, the last clause dimmed. */
 .hero h1 { font-size: var(--h1); line-height: 1.2; letter-spacing: -0.01em; font-weight: 400; max-width: 11.8em; }
 .hero h1 .dim { color: #838a91; }
@@ -135,7 +142,7 @@ ul, ol { padding: 0; list-style: none; }
 @media (min-width: 861px) { .hero__lead { max-width: min(41ch, 40vw); } }
 .hero__actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
 /* The caption is centred under the vehicle. Its letters rest one section gap above the hero's
-   bottom edge, the line the text block rests on before it is drawn higher. Where the browser can
+   bottom edge, the line where the frame of the text block ends. Where the browser can
    end the caption's box at the baseline, its bottom is simply set to that line. Elsewhere 6px
    stands in for the distance from the baseline to the bottom of the box (B612 at 14px on a 21px
    line), which is right at 100 % display scaling and up to a pixel off at others. */
