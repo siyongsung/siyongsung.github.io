@@ -207,7 +207,7 @@ ul, ol { padding: 0; list-style: none; }
 .plate { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .plate img { width: 100%; }
 .plate--bare { border: 0; border-radius: 0; }
-.diagram { margin-top: clamp(28px, 4vw, 48px); max-width: 760px; }
+.diagram { margin: clamp(28px, 4vw, 48px) auto 0; max-width: 760px; }
 figcaption { margin: 12px auto 0; color: var(--mute); font-size: 15px; line-height: 1.5; max-width: 62ch; text-align: center; }
 
 .prose .thesis__more { margin-top: 28px; }
